@@ -1,21 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Onest:wght@400;600&display=swap');
+/* Dilim site: Design 2.0 "Limestone and Pine" (design/kit/tokens.json v2.0.0).
+   Fonts are the app's own (Alegreya, Alegreya Sans, OFL texts in fonts/),
+   served from this site; nothing is fetched from a font service. */
+@font-face { font-family: 'Alegreya'; src: url('fonts/Alegreya-500.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Alegreya'; src: url('fonts/Alegreya-400Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Alegreya Sans'; src: url('fonts/AlegreyaSans-400.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Alegreya Sans'; src: url('fonts/AlegreyaSans-500.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
 
 :root {
-  --bg: #FAF6F1;
-  --ink: #241A23;
-  --muted: #615760;
-  --line: #E4DFD7;
-  --accent: #9C5906;
-  --plum: #3E1D34;
+  --bg: #F2EDE4;
+  --ink: #1B211E;
+  --muted: #58605A;
+  --line: #DCD5C8;
+  --pine: #1F3D33;
+  --link: #1F3D33;
+  --bubble: #1F3D33;
+  --saffron: #F0A63A;
+  --serif: 'Alegreya', Georgia, serif;
+  --sans: 'Alegreya Sans', system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #120C11;
-    --ink: #F2EEE7;
-    --muted: #B0A8AF;
-    --line: #322931;
-    --accent: #EDAA45;
-    --plum: #F9F4EC;
+    --bg: #0F1311;
+    --ink: #EEEAE1;
+    --muted: #A9AFA9;
+    --line: #29302B;
+    --link: #AEBDB3;
+    --bubble: #EEEAE1;
+    --saffron: #F3B04C;
   }
 }
 
@@ -25,34 +36,43 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 17px/1.6 'Onest', system-ui, sans-serif;
+  font: 19px/1.55 var(--sans);
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
 }
 main { max-width: 640px; margin: 0 auto; padding: 48px 20px 80px; }
+
 .mark {
-  display: inline-block;
-  font: 500 22px/1 'Newsreader', Georgia, serif;
-  color: var(--plum);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 24px/1 var(--serif);
+  color: var(--ink);
   text-decoration: none;
-  margin-bottom: 40px;
+  margin-bottom: 48px;
 }
-.kicker {
-  margin: 0 0 8px;
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
+.mark svg { width: 30px; height: 30px; flex: none; }
+.mark .bubble { fill: var(--bubble); stroke: var(--bubble); }
+.mark .slice { fill: var(--saffron); stroke: var(--saffron); }
+
+/* Section label: italic serif, sentence case, as in the app. */
+.label {
+  margin: 0 0 6px;
+  font: italic 400 19px/1.3 var(--serif);
+  color: var(--muted);
 }
 h1, .en-title {
-  font: 500 40px/1.1 'Newsreader', Georgia, serif;
+  font: 500 40px/1.1 var(--serif);
+  letter-spacing: -0.01em;
   margin: 0 0 16px;
   text-wrap: balance;
 }
 .en-title { font-size: 32px; }
-h2 { font-size: 19px; font-weight: 600; margin: 36px 0 8px; }
-h3 { font-size: 17px; font-weight: 600; margin: 24px 0 4px; }
+h2 { font: 500 24px/1.25 var(--serif); margin: 40px 0 8px; }
+h3 { font-size: 19px; font-weight: 500; margin: 24px 0 4px; }
 p { margin: 0 0 12px; }
-.date { color: var(--muted); font-size: 15px; }
-a { color: var(--accent); text-underline-offset: 3px; }
+strong { font-weight: 500; }
+.date { color: var(--muted); font-size: 16px; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 56px 0 40px; }
